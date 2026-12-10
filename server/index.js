@@ -1,0 +1,1 @@
+import categoriesRouter from './routes/categories.js';app.use('/api/categories', categoriesRouter);
