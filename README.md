@@ -104,17 +104,57 @@ npm run dev
 ## Database Setup
 
 ### Create Database
-Document how to create the PostgreSQL database.
+
+Create a PostgreSQL database named `femmeworld`:
+
+    createdb -U postgres femmeworld
+
+If `createdb` is not available, the equivalent through psql:
+
+    psql -U postgres -c "CREATE DATABASE femmeworld;"
+
+Verify it exists:
+
+    psql -U postgres -l
 
 ### Database Schema
-Explain how to execute schema.sql.
+
+Run schema.sql to create the three tables:
+
+    psql -U postgres -d femmeworld -f database/schema.sql
+
+The file drops any existing tables before recreating them, so it is safe to
+run repeatedly. Confirm the tables were created:
+
+    psql -U postgres -d femmeworld -c "\dt"
+
+You should see `categories`, `posts`, and `comments`.
 
 ### Seed Data
-Explain how to execute seed.sql.
+
+Run seed.sql to insert the sample data:
+
+    psql -U postgres -d femmeworld -f database/seed.sql
+
+This inserts 6 categories, 14 posts, and 22 comments. It begins by truncating
+the tables and resetting the id counters, so re-running it replaces the data
+rather than duplicating it. Confirm the row counts:
+
+    psql -U postgres -d femmeworld -c "SELECT COUNT(*) FROM posts;"
 
 ### Environment Variables
-List the required environment variables and explain their purpose.
-Never include actual passwords or secrets.
+
+The server reads its configuration from `server/.env`, which is gitignored.
+Copy `server/.env.example` to `server/.env` and fill in your own values.
+
+| Variable | Purpose |
+| --- | --- |
+| `DB_HOST` | Hostname of the PostgreSQL server |
+| `DB_PORT` | Port PostgreSQL listens on (default 5432) |
+| `DB_USER` | PostgreSQL user to connect as |
+| `DB_PASSWORD` | Password for that user |
+| `DB_NAME` | Name of the database (femmeworld) |
+| `PORT` | Port the Express server listens on |
 
 ## AI Usage Reflection
 
