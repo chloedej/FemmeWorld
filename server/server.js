@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import pool from "./database/pool.js"
 
 dotenv.config();
 
@@ -22,6 +23,23 @@ app.get("/api/health", (req, res) => {
     status: "ok",
     message: "FemmeWorld API is running",
   });
+});
+
+// Test Database Connection
+app.get("/test-db", async (req, res) => {
+    try {
+        const result = await pool.query("SELECT * FROM test");
+
+        res.json({
+            message: `Database Connected Successfully with a count of ${result.rowCount} records`
+        });
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            message: `Database Connection Failed with error: ${error.message}`
+        });
+    }
 });
 
 // Start server
