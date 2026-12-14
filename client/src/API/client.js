@@ -1,6 +1,6 @@
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+  import.meta.env.VITE_API_URL || "";
 
 // Shared fetch helper
 async function request(endpoint, options = {}) {
@@ -37,10 +37,11 @@ async function request(endpoint, options = {}) {
     return data;
   } catch (error) {
     if (error instanceof TypeError) {
-      throw new Error(
-        "Unable to connect to the server. Please try again."
-      );
-    }
+  throw new Error(
+    "Unable to connect to the server. Please try again.",
+    { cause: error }
+  );
+}
 
     throw error;
   }
@@ -87,4 +88,9 @@ export function deletePost(id) {
   return request(`/api/posts/${id}`, {
     method: "DELETE",
   });
+}
+
+// GET: Retrieve all categories
+export function getCategories() {
+  return request("/api/categories");
 }
