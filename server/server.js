@@ -2,11 +2,13 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import pool from "./database/pool.js"
+import postsFeedRouter from "./routes/postsFeed.js";
+import { getCategories } from "./routes/categories.js";
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 // Middleware
 app.use(
@@ -16,6 +18,10 @@ app.use(
 );
 
 app.use(express.json());
+// Community feed routes
+app.use("/api/posts", postsFeedRouter);
+
+app.get("/api/categories", getCategories);
 
 // Health check endpoint
 app.get("/api/health", (req, res) => {

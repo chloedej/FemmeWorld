@@ -537,3 +537,150 @@ select option {
     width: 100%;
   }
 }
+
+/* ==========================================
+   COMMUNITY FEED — DEV A
+========================================== */
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.post-list .post-card {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.post-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.post-card-header time {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.post-card-title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.post-card-title a:hover {
+  color: var(--blossom);
+}
+
+.post-card-preview {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.post-card-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.post-card-link {
+  display: inline-block;
+  color: var(--blossom);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.post-card-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================
+   COMMUNITY FEED CONTROLS — DEV A
+========================================== */
+
+.community-feed {
+  text-align: left;
+}
+
+.feed-tagline {
+  font-size: 2rem;
+  margin: 12px 0;
+}
+
+.feed-controls {
+  background: rgba(68, 59, 72, 0.55);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.feed-search {
+  margin-bottom: 20px;
+}
+
+.feed-filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.feed-filter {
+  min-width: 0;
+}
+
+.clear-filters {
+  background: transparent;
+  color: var(--blossom);
+  border: 1px solid var(--border);
+  margin-top: 20px;
+  font-size: 0.85rem;
+}
+
+.clear-filters:hover {
+  background: rgba(236, 181, 208, 0.1);
+}
+
+.feed-results {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.community-feed .empty-state button,
+.community-feed .error-message button {
+  margin-top: 18px;
+}
+
+.community-feed .error-message {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .feed-filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .feed-controls {
+    padding: 18px;
+  }
+
+  .feed-tagline {
+    font-size: 1.6rem;
+  }
+}
