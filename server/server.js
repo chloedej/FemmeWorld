@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import pool from "./database/pool.js"
+import postsRouter from "./routes/posts.js";
+import commentsRouter from "./routes/comments.js";
 import postsFeedRouter from "./routes/postsFeed.js";
 import { getCategories } from "./routes/categories.js";
 
@@ -18,6 +20,8 @@ app.use(
 );
 
 app.use(express.json());
+app.use("/api/posts", postsRouter);
+app.use("/api/comments", commentsRouter);
 // Community feed routes
 app.use("/api/posts", postsFeedRouter);
 
