@@ -1,21 +1,17 @@
-<<<<<<< Updated upstream
-
-import express from "express";
-import pool from "../database/pool.js";
+import express from 'express';
+import { pool } from '../db/pool.js';
+import { validatePost } from '../validation/postValidation.js';
 
 const router = express.Router();
 
-// GET /api/posts/:id
-// Fetch one post, its category, and its comment count
-router.get("/:id", async (req, res) => {
+// GET /api/posts/:id  (Dev A)
+router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
 
     // Check that the ID is a valid number
     if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
-      return res.status(400).json({
-        error: "Invalid post ID",
-      });
+      return res.status(400).json({ error: 'Invalid post ID' });
     }
 
     const result = await pool.query(
@@ -25,6 +21,7 @@ router.get("/:id", async (req, res) => {
           p.content,
           p.author_name,
           p.category_id,
+          p.is_anonymous,
           p.created_at,
           p.updated_at,
           c.name AS category_name,
@@ -39,40 +36,30 @@ router.get("/:id", async (req, res) => {
       [id]
     );
 
-    // Check whether the post exists
     if (result.rows.length === 0) {
-      return res.status(404).json({
-        error: "Post not found",
-      });
+      return res.status(404).json({ error: 'Post not found' });
     }
 
     res.status(200).json(result.rows[0]);
-
   } catch (error) {
-    console.error("Error fetching post:", error);
-
-    res.status(500).json({
-      error: "Failed to fetch post",
-    });
+    console.error('Error fetching post:', error);
+    res.status(500).json({ error: 'Failed to fetch post' });
   }
 });
 
-// GET /api/posts/:id/comments
-router.get("/:id/comments", async (req, res) => {
+// GET /api/posts/:id/comments  (Dev A)
+router.get('/:id/comments', async (req, res) => {
   try {
     const { id } = req.params;
 
     if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
-      return res.status(400).json({ error: "Invalid post ID" });
+      return res.status(400).json({ error: 'Invalid post ID' });
     }
 
-    const post = await pool.query(
-      "SELECT id FROM posts WHERE id = $1",
-      [id]
-    );
+    const post = await pool.query('SELECT id FROM posts WHERE id = $1', [id]);
 
     if (post.rows.length === 0) {
-      return res.status(404).json({ error: "Post not found" });
+      return res.status(404).json({ error: 'Post not found' });
     }
 
     const result = await pool.query(
@@ -85,39 +72,36 @@ router.get("/:id/comments", async (req, res) => {
     res.status(200).json(result.rows);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Failed to fetch comments" });
+    res.status(500).json({ error: 'Failed to fetch comments' });
   }
 });
 
-// POST /api/posts/:id/comments
-router.post("/:id/comments", async (req, res) => {
+// POST /api/posts/:id/comments  (Dev A)
+router.post('/:id/comments', async (req, res) => {
   try {
     const { id } = req.params;
     const { author_name, content } = req.body;
 
     if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
-      return res.status(400).json({ error: "Invalid post ID" });
+      return res.status(400).json({ error: 'Invalid post ID' });
     }
 
     if (
-      typeof author_name !== "string" ||
+      typeof author_name !== 'string' ||
       !author_name.trim() ||
       author_name.trim().length > 100 ||
-      typeof content !== "string" ||
+      typeof content !== 'string' ||
       !content.trim()
     ) {
       return res.status(400).json({
-        error: "Please provide a valid author name and comment.",
+        error: 'Please provide a valid author name and comment.',
       });
     }
 
-    const post = await pool.query(
-      "SELECT id FROM posts WHERE id = $1",
-      [id]
-    );
+    const post = await pool.query('SELECT id FROM posts WHERE id = $1', [id]);
 
     if (post.rows.length === 0) {
-      return res.status(404).json({ error: "Post not found" });
+      return res.status(404).json({ error: 'Post not found' });
     }
 
     const result = await pool.query(
@@ -130,19 +114,15 @@ router.post("/:id/comments", async (req, res) => {
     res.status(201).json(result.rows[0]);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Failed to create comment" });
-=======
-import express from 'express';
-import { pool } from '../db/pool.js';
-import { validatePost } from '../validation/postValidation.js';
+    res.status(500).json({ error: 'Failed to create comment' });
+  }
+});
 
-const router = express.Router();
-
-// POST /api/posts
+// POST /api/posts  (Dev B)
 router.post('/', async (req, res) => {
-  const { title, body, author_name, is_anonymous = false, category_id } = req.body;
+  const { title, content, author_name, is_anonymous = false, category_id } = req.body;
 
-  const errors = validatePost({ title, body, author_name, is_anonymous, category_id });
+  const errors = validatePost({ title, content, author_name, is_anonymous, category_id });
   if (Object.keys(errors).length > 0) {
     return res.status(400).json({ error: 'Validation failed', errors });
   }
@@ -154,10 +134,10 @@ router.post('/', async (req, res) => {
     }
 
     const result = await pool.query(
-      `INSERT INTO posts (title, body, author_name, is_anonymous, category_id)
+      `INSERT INTO posts (title, content, author_name, is_anonymous, category_id)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING *`,
-      [title.trim(), body.trim(), author_name?.trim() || null, is_anonymous, category_id]
+      [title.trim(), content.trim(), author_name?.trim() || null, is_anonymous, category_id]
     );
 
     res.status(201).json(result.rows[0]);
@@ -167,12 +147,12 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT /api/posts/:id
+// PUT /api/posts/:id  (Dev B)
 router.put('/:id', async (req, res) => {
   const { id } = req.params;
-  const { title, body, author_name, is_anonymous = false, category_id } = req.body;
+  const { title, content, author_name, is_anonymous = false, category_id } = req.body;
 
-  const errors = validatePost({ title, body, author_name, is_anonymous, category_id });
+  const errors = validatePost({ title, content, author_name, is_anonymous, category_id });
   if (Object.keys(errors).length > 0) {
     return res.status(400).json({ error: 'Validation failed', errors });
   }
@@ -186,14 +166,14 @@ router.put('/:id', async (req, res) => {
     const result = await pool.query(
       `UPDATE posts
           SET title = $1,
-              body = $2,
+              content = $2,
               author_name = $3,
               is_anonymous = $4,
               category_id = $5,
               updated_at = CURRENT_TIMESTAMP
         WHERE id = $6
         RETURNING *`,
-      [title.trim(), body.trim(), author_name?.trim() || null, is_anonymous, category_id, id]
+      [title.trim(), content.trim(), author_name?.trim() || null, is_anonymous, category_id, id]
     );
 
     if (result.rowCount === 0) {
@@ -207,7 +187,7 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/posts/:id
+// DELETE /api/posts/:id  (Dev B)
 router.delete('/:id', async (req, res) => {
   const { id } = req.params;
 
@@ -222,7 +202,6 @@ router.delete('/:id', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to delete post' });
->>>>>>> Stashed changes
   }
 });
 
