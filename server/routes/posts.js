@@ -1,5 +1,5 @@
 import express from 'express';
-import { pool } from '../db/pool.js';
+import { pool } from '../database/pool.js';
 import { validatePost } from '../validation/postValidation.js';
 
 const router = express.Router();
