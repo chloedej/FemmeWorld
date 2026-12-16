@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 
 import PostList from "./PostList";
@@ -17,15 +18,13 @@ function Home() {
 
   // Filter states
   const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] =
-    useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [sort, setSort] = useState("newest");
 
   // Request states
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [categoryError, setCategoryError] =
-    useState("");
+  const [categoryError, setCategoryError] = useState("");
   const [retry, setRetry] = useState(0);
 
   // Retrieve categories
@@ -35,7 +34,6 @@ function Home() {
     async function fetchCategories() {
       try {
         setCategoryError("");
-
         const data = await getCategories();
 
         if (active) {
@@ -100,23 +98,61 @@ function Home() {
 
   return (
     <div className="container community-feed">
-      <header className="page-header">
-        <h1>Welcome to FemmeWorld</h1>
 
-        <p className="script-text feed-tagline">
-          Her world. Her voice. Her story.
-        </p>
+      {/* HERO SECTION */}
+      <header className="page-header futuristic-hero">
 
-        <p>
-          A space for women to share, connect, and
-          support one another.
-        </p>
+        <div className="hero-copy">
+          <span className="hero-eyebrow">
+            ✧ YOUR SPACE. YOUR VOICE. YOUR WORLD. ✧
+          </span>
+
+          <h1>
+            Welcome to
+            <span className="hero-brand"> FemmeWorld</span>
+          </h1>
+
+          <p className="script-text feed-tagline">
+            Her world. Her voice. Her story.
+          </p>
+
+          <p className="hero-description">
+            A space for women to share, connect,
+            inspire, and support one another.
+          </p>
+
+          <a href="#community-feed" className="hero-scroll">
+            Explore the community <span>↓</span>
+          </a>
+        </div>
+
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hero-orbit orbit-one"></div>
+          <div className="hero-orbit orbit-two"></div>
+          <div className="hero-orb">
+            <span>✧</span>
+          </div>
+
+          <span className="hero-star star-one">✦</span>
+          <span className="hero-star star-two">✧</span>
+          <span className="hero-star star-three">✦</span>
+        </div>
+
       </header>
 
+      {/* SEARCH AND FILTERS */}
       <section
+        id="community-feed"
         className="feed-controls"
         aria-label="Filter community posts"
       >
+        <div className="feed-controls-heading">
+          <span className="controls-eyebrow">
+            DISCOVER YOUR COMMUNITY
+          </span>
+          <h2>Find your conversation</h2>
+        </div>
+
         <SearchBar
           search={search}
           onSearchChange={setSearch}
@@ -144,6 +180,7 @@ function Home() {
         </button>
       </section>
 
+      {/* CATEGORY ERROR */}
       {categoryError && (
         <div className="error-message" role="alert">
           <p>{categoryError}</p>
@@ -157,6 +194,7 @@ function Home() {
         </div>
       )}
 
+      {/* COMMUNITY POSTS */}
       {loading ? (
         <div className="loading-container" role="status">
           <div className="spinner"></div>
@@ -178,8 +216,7 @@ function Home() {
           <h3>No posts match your search</h3>
 
           <p>
-            Try another keyword or select a
-            different category.
+            Try another keyword or select a different category.
           </p>
 
           <button

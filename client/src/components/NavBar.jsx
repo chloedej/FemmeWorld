@@ -1,10 +1,11 @@
+
 import { NavLink } from "react-router-dom";
 
 function Navbar() {
   return (
     <nav className="navbar">
       <NavLink to="/" className="logo">
-        <img src="/femmeworld-logo.png" alt="FemmeWorld" />
+        <img src="/femmeworld-logo.png" alt="FemmeSpace" />
       </NavLink>
 
       <div className="nav-links">
@@ -24,6 +25,7 @@ function Navbar() {
             isActive ? "active-link nav-button" : "nav-button"
           }
         >
+          <span className="button-sparkle">✧</span>
           + New Post
         </NavLink>
       </div>
