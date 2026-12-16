@@ -1,0 +1,683 @@
+/* ==========================================
+   FEMMEWORLD — EDITORIAL HOMEPAGE
+========================================== */
+
+.femme-home {
+  --home-blossom: #ECB5D0;
+  --home-orbit: #626283;
+  --home-sage: #929073;
+  --home-luna: #E7F0C1;
+  --home-void: #2D2A2F;
+
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   EDITORIAL TYPOGRAPHY
+========================================== */
+
+.femme-home .editorial-eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--home-orbit);
+  margin-bottom: 18px;
+}
+
+.femme-home .editorial-section-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(2.3rem, 5.7vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  color: var(--home-void);
+  margin: 0 0 22px;
+}
+
+.femme-home .editorial-section-title span {
+  color: var(--home-orbit);
+}
+
+.femme-home .editorial-section-heading {
+  text-align: center;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 95px 15px 55px;
+}
+
+.femme-home .editorial-section-heading p {
+  color: var(--home-orbit);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.femme-home .editorial-divider {
+  width: 65px;
+  height: 4px;
+  border-radius: 20px;
+  background: var(--home-blossom);
+  margin: 25px auto 0;
+}
+
+.femme-home .editorial-center {
+  display: flex;
+  justify-content: center;
+  margin: 35px 0;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.femme-home .editorial-primary-button,
+.femme-home .editorial-outline-button,
+.femme-home .home-join-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 15px 26px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.femme-home .editorial-primary-button {
+  background: var(--home-orbit);
+  color: white;
+  margin-top: 16px;
+}
+
+.femme-home .editorial-outline-button {
+  color: var(--home-orbit);
+  border: 1px solid var(--home-orbit);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.femme-home .editorial-primary-button:hover,
+.femme-home .editorial-outline-button:hover,
+.femme-home .home-join-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(98, 98, 131, 0.2);
+}
+
+/* ==========================================
+   COMMUNITY INTRODUCTION
+========================================== */
+
+.femme-home .home-introduction {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+  margin-top: 95px;
+  margin-bottom: 30px;
+}
+
+.femme-home .intro-photo {
+  position: relative;
+  min-width: 0;
+  height: 490px;
+  border-radius: 32px;
+  background: linear-gradient(
+    135deg,
+    #ECB5D0,
+    #626283
+  );
+  box-shadow: 0 20px 45px rgba(98, 98, 131, 0.14);
+}
+
+.femme-home .intro-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.femme-home .intro-photo-label {
+  position: absolute;
+  bottom: 28px;
+  right: -20px;
+  background: var(--home-luna);
+  color: var(--home-void);
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 18px 25px;
+  border-radius: 50px;
+  transform: rotate(-4deg);
+  box-shadow: 0 10px 25px rgba(45, 42, 47, 0.1);
+}
+
+.femme-home .intro-copy p {
+  color: var(--home-orbit);
+  font-size: 1.08rem;
+  line-height: 1.85;
+  margin-bottom: 18px;
+}
+
+/* ==========================================
+   OVERLAPPING EDITORIAL CONVERSATIONS
+========================================== */
+
+.femme-home .editorial-stories {
+  display: flex;
+  flex-direction: column;
+  gap: 85px;
+}
+
+.femme-home .editorial-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 15px;
+}
+
+.femme-home .editorial-story-photo {
+  width: 78%;
+  height: clamp(300px, 40vw, 500px);
+  border-radius: 32px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #ECB5D0,
+    #D7CCE5
+  );
+  box-shadow: 0 18px 45px rgba(98, 98, 131, 0.12);
+}
+
+.femme-home .editorial-story-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.femme-home .editorial-story-content {
+  position: relative;
+  z-index: 2;
+  width: 65%;
+  margin-top: -105px;
+  margin-left: auto;
+  padding: 38px;
+  border-radius: 28px;
+  background: var(--story-background);
+  color: var(--story-ink);
+  box-shadow: 0 20px 45px rgba(45, 42, 47, 0.13);
+}
+
+.femme-home .editorial-story:nth-child(even)
+.editorial-story-photo {
+  margin-left: auto;
+}
+
+.femme-home .editorial-story:nth-child(even)
+.editorial-story-content {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.femme-home .story-dating {
+  --story-background: #ECB5D0;
+  --story-ink: #402D3B;
+}
+
+.femme-home .story-careers {
+  --story-background: #626283;
+  --story-ink: #FFFFFF;
+}
+
+.femme-home .story-growth {
+  --story-background: #E7F0C1;
+  --story-ink: #373D2C;
+}
+
+.femme-home .editorial-story-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+}
+
+.femme-home .editorial-story-top span:last-child {
+  font-size: 1.5rem;
+}
+
+.femme-home .editorial-story-content h3 {
+  color: inherit;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.65rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin: 0 0 18px;
+}
+
+.femme-home .editorial-excerpt {
+  color: inherit;
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.femme-home .editorial-story-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(45, 42, 47, 0.18);
+  font-size: 0.85rem;
+}
+
+.femme-home .story-careers .editorial-story-footer {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.femme-home .editorial-story-footer a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.femme-home .editorial-story-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================
+   HOMEPAGE COMMUNITY CARDS
+========================================== */
+
+.femme-home .home-community-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.femme-home .home-community-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 235px;
+  padding: 28px;
+  gap: 16px;
+  border-radius: 26px;
+  background: var(--community-gradient, #ECB5D0);
+  color: var(--community-ink, #2D2A2F);
+  box-shadow: 0 12px 25px rgba(98, 98, 131, 0.09);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.femme-home .home-community-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 35px rgba(98, 98, 131, 0.18);
+}
+
+.femme-home .home-community-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.4rem;
+}
+
+.femme-home .home-community-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 1.75rem;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.27);
+}
+
+.femme-home .home-community-card h3 {
+  color: inherit;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.femme-home .home-community-card p {
+  color: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.femme-home .home-community-link {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ==========================================
+   COMMUNITY VALUES
+========================================== */
+
+.femme-home .home-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  padding: 15px 0 35px;
+}
+
+.femme-home .home-value {
+  padding: 10px 18px;
+  text-align: center;
+}
+
+.femme-home .home-value > span {
+  display: inline-grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(236, 181, 208, 0.35);
+  border-radius: 50%;
+  font-size: 2.4rem;
+  color: var(--home-orbit);
+  margin-bottom: 24px;
+}
+
+.femme-home .home-value h3 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  color: var(--home-void);
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+}
+
+.femme-home .home-value p {
+  color: var(--home-orbit);
+  line-height: 1.8;
+}
+
+/* ==========================================
+   FINAL JOIN SECTION
+========================================== */
+
+.femme-home .home-join {
+  margin-top: 75px;
+  margin-bottom: 80px;
+  position: relative;
+}
+
+.femme-home .home-join-photo {
+  height: clamp(300px, 42vw, 510px);
+  border-radius: 35px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #ECB5D0,
+    #929073
+  );
+}
+
+.femme-home .home-join-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.femme-home .home-join-content {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  margin: -75px auto 0;
+  padding: 65px 40px;
+  border-radius: 32px;
+  background: linear-gradient(
+    135deg,
+    #626283,
+    #474761
+  );
+  color: white;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(98, 98, 131, 0.2);
+}
+
+.femme-home .home-join-symbols {
+  display: block;
+  color: var(--home-blossom);
+  font-size: 2rem;
+  margin-bottom: 18px;
+}
+
+.femme-home .home-join-content .editorial-eyebrow {
+  color: var(--home-blossom);
+}
+
+.femme-home .home-join-content h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5.8vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  color: white;
+  max-width: 750px;
+  margin: 0 auto 22px;
+}
+
+.femme-home .home-join-content p {
+  color: #F2E5EF;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 0 auto 28px;
+}
+
+.femme-home .home-join-button {
+  color: var(--home-void);
+  background: var(--home-blossom);
+}
+
+.femme-home .home-join-tagline {
+  display: block;
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem;
+  color: var(--home-blossom);
+  margin-top: 30px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.femme-home .femme-footer {
+  padding: 45px 0 20px;
+  border-top: 1px solid rgba(98, 98, 131, 0.2);
+}
+
+.femme-home .footer-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding-bottom: 35px;
+}
+
+.femme-home .footer-brand img {
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+}
+
+.femme-home .footer-brand p {
+  color: var(--home-orbit);
+  font-weight: 600;
+  margin: 15px 0 5px;
+}
+
+.femme-home .footer-brand > span {
+  color: var(--home-orbit);
+  font-size: 0.85rem;
+}
+
+.femme-home .footer-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.femme-home .footer-navigation h3 {
+  font-size: 1.05rem;
+  color: var(--home-void);
+  font-weight: 800;
+}
+
+.femme-home .footer-navigation a {
+  color: var(--home-orbit);
+  font-size: 0.95rem;
+}
+
+.femme-home .footer-navigation a:hover {
+  text-decoration: underline;
+}
+
+.femme-home .footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(98, 98, 131, 0.15);
+  color: var(--home-orbit);
+  font-size: 0.8rem;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+  .femme-home .home-introduction {
+    gap: 40px;
+  }
+
+  .femme-home .intro-photo {
+    height: 420px;
+  }
+
+  .femme-home .home-community-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .femme-home .editorial-story-content {
+    width: 75%;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .femme-home .home-introduction {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    margin-top: 55px;
+  }
+
+  .femme-home .intro-photo {
+    height: 340px;
+  }
+
+  .femme-home .intro-photo-label {
+    right: 10px;
+    bottom: -15px;
+    font-size: 1rem;
+  }
+
+  .femme-home .editorial-section-heading {
+    padding: 65px 5px 35px;
+  }
+
+  .femme-home .editorial-section-title {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+
+  .femme-home .editorial-stories {
+    gap: 40px;
+  }
+
+  .femme-home .editorial-story-photo {
+    width: 100%;
+    height: 300px;
+    border-radius: 24px;
+  }
+
+  .femme-home .editorial-story-content,
+  .femme-home .editorial-story:nth-child(even)
+  .editorial-story-content {
+    width: 92%;
+    margin: -55px auto 0;
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .femme-home .home-community-grid {
+    gap: 12px;
+  }
+
+  .femme-home .home-community-card {
+    min-height: 200px;
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .femme-home .home-community-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .femme-home .home-community-card p {
+    font-size: 0.82rem;
+  }
+
+  .femme-home .home-values-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .femme-home .home-join {
+    margin-top: 45px;
+    margin-bottom: 45px;
+  }
+
+  .femme-home .home-join-content {
+    width: 94%;
+    margin-top: -45px;
+    padding: 38px 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .femme-home .home-community-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .femme-home *,
+  .femme-home *::before,
+  .femme-home *::after {
+    transition: none !important;
+  }
+}
