@@ -1,5 +1,10 @@
 import express from 'express';
+<<<<<<< HEAD
 import pool from "../database/pool.js";import { validatePost } from '../validation/postValidation.js';
+=======
+import { pool } from '../database/pool.js';
+import { validatePost } from '../validation/postValidation.js';
+>>>>>>> 1f145c4373c0ed14ef09b864d31ad67510ad13a3
 
 const router = express.Router();
 
