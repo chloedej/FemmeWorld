@@ -209,6 +209,7 @@ function PostDetails() {
       )}
 
       <Link to={`/posts/${id}/edit`}>Edit Post</Link>
+      <DeleteButton postId={post.id} />
     </div>
   );
 }

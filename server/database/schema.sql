@@ -22,6 +22,7 @@ CREATE TABLE posts (
     content     TEXT NOT NULL,
     author_name VARCHAR(100) NOT NULL,
     category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+    is_anonymous BOOLEAN DEFAULT FALSE,
     created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
