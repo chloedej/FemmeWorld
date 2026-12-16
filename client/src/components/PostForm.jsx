@@ -89,7 +89,7 @@ function PostForm({ initialValues, categories, onSubmit, submitLabel = "Save" })
   }
 
   return (
-    <form className="post-form" onSubmit={handleSubmit}>
+    <form className="form-container" onSubmit={handleSubmit}>
       <div className="form-field">
         <label htmlFor="title">Title</label>
         <input
