@@ -9,6 +9,7 @@ import PostDetails from "./components/PostDetails";
 import EditPost from "./components/EditPost";
 import "./App.css";
 import "./index.css";
+import "./Home.css";
 
   function App() {
   return (

@@ -1,0 +1,96 @@
+/* ==========================================
+FEMMEWORLD — EDITORIAL HOMEPAGE
+========================================== */
+.femme-home {
+--home-blossom: var(--blossom, #FCB5D0);
+--home-orbit: var(--orbit, #626283);
+--home-sage: var(--sage, #929873);
+--home-luna: var(--luna, #E7E0C3);
+--home-void: var(--void, #272033);
+font-family: "Urbanist", sans-serif;
+text-align: left;
+overflow-wrap: break-word;
+}
+/* ==========================================
+EDITORIAL TYPOGRAPHY
+========================================== */
+.femme-home .editorial-eyebrow {
+display: block;
+font-size: 0.78rem;
+font-weight: 700;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(--home-orbit);
+margin-bottom: 18px;
+}
+.femme-home .editorial-section-title {
+font-family: "Syne", sans-serif;
+font-size: clamp(2.3rem, 5.7vw, 4.5rem);
+font-weight: 800;
+line-height: 1.04;
+letter-spacing: -0.055em;
+color: var(--home-void);
+margin: 0 0 22px;
+}
+.femme-home .editorial-section-title span {
+color: var(--home-orbit);
+}
+.femme-home .editorial-section-heading {
+text-align: center;
+max-width: 950px;
+margin: 0 auto;
+padding: 95px 15px 55px;
+}
+.femme-home .editorial-section-heading p {
+color: var(--home-orbit);
+font-size: clamp(1rem, 2vw, 1.3rem);
+font-weight: 500;
+line-height: 1.7;
+}
+.femme-home .editorial-divider {
+width: 65px;
+height: 4px;
+border-radius: 20px;
+background: var(--home-blossom);
+margin: 25px auto 0;
+}
+.femme-home .editorial-center {
+display: flex;
+justify-content: center;
+margin: 35px 0;
+}
+/* ==========================================
+BUTTONS
+========================================== */
+.femme-home .editorial-primary-button,
+.femme-home .editorial-outline-button,
+.femme-home .home-join-button {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: fit-content;
+padding: 15px 26px;
+border-radius: 50px;
+font-size: 0.95rem;
+font-weight: 700;
+text-decoration: none;
+transition:
+transform 0.25s ease,
+box-shadow 0.25s ease,
+background 0.25s ease;
+}
+.femme-home .editorial-primary-button {
+background: var(--home-orbit);
+color: white;
+margin-top: 16px;
+}
+.femme-home .editorial-outline-button {
+color: var(--home-orbit);
+border: 1px solid var(--home-orbit);
+background: rgba(255, 255, 255, 0.4);
+}
+.femme-home .editorial-primary-button:hover,
+.femme-home .editorial-outline-button:hover,
+.femme-home .home-join-button:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 30px rgba(98, 98, 131, 0.2);
