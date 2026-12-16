@@ -1,105 +1,19 @@
+import { Link } from "react-router-dom";
 
-import { useState, useEffect } from "react";
+import { communities } from "../categories";
+import ConversationPreview from "./ConversationPreview";
+import Footer from "./Footer";
 
-import PostList from "./PostList";
-import SearchBar from "./SearchBar";
-import CategoryFilter from "./CategoryFilter";
-import SortSelect from "./SortSelect";
-
-import {
-  getPosts,
-  getCategories,
-} from "../API/client";
+import "./Home.css";
 
 function Home() {
-  // Community data
-  const [posts, setPosts] = useState([]);
-  const [categories, setCategories] = useState([]);
-
-  // Filter states
-  const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const [sort, setSort] = useState("newest");
-
-  // Request states
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [categoryError, setCategoryError] = useState("");
-  const [retry, setRetry] = useState(0);
-
-  // Retrieve categories
-  useEffect(() => {
-    let active = true;
-
-    async function fetchCategories() {
-      try {
-        setCategoryError("");
-        const data = await getCategories();
-
-        if (active) {
-          setCategories(data);
-        }
-      } catch (err) {
-        if (active) {
-          setCategoryError(err.message);
-        }
-      }
-    }
-
-    fetchCategories();
-
-    return () => {
-      active = false;
-    };
-  }, [retry]);
-
-  // Retrieve posts whenever filters change
-  useEffect(() => {
-    let active = true;
-
-    async function fetchPosts() {
-      setLoading(true);
-      setError("");
-
-      try {
-        const data = await getPosts({
-          search,
-          category_id: selectedCategory,
-          sort,
-        });
-
-        if (active) {
-          setPosts(data);
-        }
-      } catch (err) {
-        if (active) {
-          setError(err.message);
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    }
-
-    fetchPosts();
-
-    return () => {
-      active = false;
-    };
-  }, [search, selectedCategory, sort, retry]);
-
-  // Reset all filters
-  function clearFilters() {
-    setSearch("");
-    setSelectedCategory("");
-    setSort("newest");
-  }
-
   return (
-    <div className="container community-feed">
+    <div className="container community-feed femme-home">
 
-      {/* HERO SECTION */}
+      {/* =================================
+          EXISTING HERO
+      ================================= */}
+
       <header className="page-header futuristic-hero">
 
         <div className="hero-copy">
@@ -109,7 +23,9 @@ function Home() {
 
           <h1>
             Welcome to
-            <span className="hero-brand"> FemmeWorld</span>
+            <span className="hero-brand">
+              {" "}FemmeWorld
+            </span>
           </h1>
 
           <p className="script-text feed-tagline">
@@ -121,14 +37,15 @@ function Home() {
             inspire, and support one another.
           </p>
 
-          <a href="#community-feed" className="hero-scroll">
-            Explore the community <span>↓</span>
-          </a>
+          <Link to="/dashboard" className="hero-scroll">
+            Explore the community <span>→</span>
+          </Link>
         </div>
 
         <div className="hero-visual" aria-hidden="true">
-          <div className="hero-orbit orbit-one"></div>
-          <div className="hero-orbit orbit-two"></div>
+          <div className="hero-orbit orbit-one" />
+          <div className="hero-orbit orbit-two" />
+
           <div className="hero-orb">
             <span>✧</span>
           </div>
@@ -140,102 +57,239 @@ function Home() {
 
       </header>
 
-      {/* SEARCH AND FILTERS */}
-      <section
-        id="community-feed"
-        className="feed-controls"
-        aria-label="Filter community posts"
-      >
-        <div className="feed-controls-heading">
-          <span className="controls-eyebrow">
-            DISCOVER YOUR COMMUNITY
+      {/* =================================
+          COMMUNITY INTRODUCTION
+      ================================= */}
+
+      <section className="home-introduction">
+
+        <div className="intro-photo">
+          <img
+            src="/images/community-women.png"
+            alt="A group of sophisticated women connecting and laughing together"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.hidden = true;
+            }}
+          />
+
+          <span className="intro-photo-label">
+            ✧ Better together.
           </span>
-          <h2>Find your conversation</h2>
         </div>
 
-        <SearchBar
-          search={search}
-          onSearchChange={setSearch}
-        />
+        <div className="intro-copy">
 
-        <div className="feed-filter-row">
-          <CategoryFilter
-            categories={categories}
-            selectedCategory={selectedCategory}
-            onCategoryChange={setSelectedCategory}
-          />
+          <span className="editorial-eyebrow">
+          THE FEMMEWORLD EXPERIENCE
+          </span>
 
-          <SortSelect
-            sort={sort}
-            onSortChange={setSort}
-          />
-        </div>
-
-        <button
-          type="button"
-          className="clear-filters"
-          onClick={clearFilters}
-        >
-          Clear Filters
-        </button>
-      </section>
-
-      {/* CATEGORY ERROR */}
-      {categoryError && (
-        <div className="error-message" role="alert">
-          <p>{categoryError}</p>
-
-          <button
-            className="secondary-button"
-            onClick={() => setRetry((value) => value + 1)}
-          >
-            Retry
-          </button>
-        </div>
-      )}
-
-      {/* COMMUNITY POSTS */}
-      {loading ? (
-        <div className="loading-container" role="status">
-          <div className="spinner"></div>
-          <p>Loading community posts...</p>
-        </div>
-      ) : error ? (
-        <div className="error-message" role="alert">
-          <p>{error}</p>
-
-          <button
-            className="secondary-button"
-            onClick={() => setRetry((value) => value + 1)}
-          >
-            Try Again
-          </button>
-        </div>
-      ) : posts.length === 0 ? (
-        <div className="empty-state">
-          <h3>No posts match your search</h3>
+          <h2 className="editorial-section-title">
+            Life is better in
+            <span> good company.</span>
+          </h2>
 
           <p>
-            Try another keyword or select a different category.
+            For the conversations you've been wanting
+            to have, the questions you've been afraid
+            to ask, and the connections you've been
+            looking for.
           </p>
 
-          <button
-            className="primary-button"
-            onClick={clearFilters}
+          <p>
+            Ambitious. Curious. Evolving. FemmeWorld
+            is a community for every version of you.
+          </p>
+
+          <Link
+            to="/dashboard"
+            className="editorial-primary-button"
           >
-            Clear Filters
-          </button>
+            Find your people →
+          </Link>
+
         </div>
-      ) : (
-        <>
-          <p className="feed-results" aria-live="polite">
-            {posts.length}{" "}
-            {posts.length === 1 ? "post" : "posts"} found
+
+      </section>
+
+      {/* =================================
+          FEATURED CONVERSATIONS
+      ================================= */}
+
+      <ConversationPreview />
+
+      {/* =================================
+          EXPLORE COMMUNITIES
+      ================================= */}
+
+      <section className="home-communities">
+
+        <header className="editorial-section-heading">
+
+          <span className="editorial-eyebrow">
+            ✧ FIND YOUR PEOPLE ✧
+          </span>
+
+          <h2 className="editorial-section-title">
+            One world.
+            <span> Six communities.</span>
+          </h2>
+
+          <p>
+            There's a place for every version of you.
           </p>
 
-          <PostList posts={posts} />
-        </>
-      )}
+          <div className="editorial-divider" />
+
+        </header>
+
+        <div className="home-community-grid">
+
+          {communities.map((community) => (
+            <Link
+              key={community.slug}
+              to={`/categories/${community.slug}`}
+              className={`home-community-card community-${community.slug}`}
+            >
+
+              <div className="home-community-top">
+
+                <span
+                  className="home-community-icon"
+                  aria-hidden="true"
+                >
+                  {community.icon}
+                </span>
+
+                <span aria-hidden="true">↗</span>
+
+              </div>
+
+              <h3>{community.name}</h3>
+
+              <p>{community.description}</p>
+
+              <span className="home-community-link">
+                Explore community →
+              </span>
+
+            </Link>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* =================================
+          COMMUNITY VALUES
+      ================================= */}
+
+      <section className="home-values">
+
+        <header className="editorial-section-heading">
+
+          <span className="editorial-eyebrow">
+            BETTER TOGETHER
+          </span>
+
+          <h2 className="editorial-section-title">
+            More than a community.
+            <span> A connection.</span>
+          </h2>
+
+        </header>
+
+        <div className="home-values-grid">
+
+          <article className="home-value">
+            <span aria-hidden="true">♡</span>
+
+            <h3>Find connection.</h3>
+
+            <p>
+              Discover perspectives that feel familiar
+              and conversations that remind you that
+              you're not alone.
+            </p>
+          </article>
+
+          <article className="home-value">
+            <span aria-hidden="true">✦</span>
+
+            <h3>Use your voice.</h3>
+
+            <p>
+              Share your experiences, ask questions,
+              and express yourself on your own terms.
+            </p>
+          </article>
+
+          <article className="home-value">
+            <span aria-hidden="true">✿</span>
+
+            <h3>Grow together.</h3>
+
+            <p>
+              Learn from women navigating life,
+              embracing change, and becoming their
+              next version.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      {/* =================================
+          FINAL COMMUNITY INVITATION
+      ================================= */}
+
+      <section className="home-join">
+
+        <div className="home-join-photo">
+
+          <img
+            src="/images/community-banner.png"
+            alt="A group of confident women in a coordinated editorial portrait"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.hidden = true;
+            }}
+          />
+
+        </div>
+
+        <div className="home-join-content">
+
+          <span className="home-join-symbols">
+            ✧ ♡ ✧
+          </span>
+
+          <span className="editorial-eyebrow">
+            YOUR WORLD IS WAITING
+          </span>
+
+          <h2>There's room for you here.</h2>
+
+          <p>
+            Come as you are. Share what matters.
+            Leave feeling a little more connected.
+          </p>
+
+          <Link to="/dashboard" className="home-join-button">
+            Join the conversation →
+          </Link>
+
+          <span className="home-join-tagline">
+            Her world. Her voice. Her story.
+          </span>
+
+        </div>
+
+      </section>
+
+      <Footer />
+
     </div>
   );
 }
