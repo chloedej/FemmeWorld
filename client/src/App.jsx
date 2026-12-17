@@ -6,7 +6,7 @@ import {
 
 import Navbar from "./components/NavBar.jsx";
 
-import Home from "./components/Home";
+import Home from "./Components/home";
 import Dashboard from "./components/Dashboard";
 import CategoryPage from "./components/CategoryPage";
 import CommunityFeed from "./components/CommunityFeed";
@@ -17,6 +17,7 @@ import EditPost from "./components/EditPost";
 
 import "./App.css";
 import "./index.css";
+import "./Home.css";
 
 function App() {
   return (

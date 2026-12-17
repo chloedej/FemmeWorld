@@ -2,7 +2,7 @@ export const communities = [
   {
     name: "Careers",
     slug: "careers",
-    icon: "♧",
+    icon: "✦",
     description:
       "Career moves, professional development, and ambition.",
   },
