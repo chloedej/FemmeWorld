@@ -11,24 +11,21 @@ function Home() {
     <div className="container community-feed femme-home">
 
       {/* =================================
-          EXISTING HERO
+          MINIMAL FUTURISTIC HERO
       ================================= */}
 
       <header className="page-header futuristic-hero">
-
         <div className="hero-copy">
-          <span className="hero-eyebrow">
-            ✧ YOUR SPACE. YOUR VOICE. YOUR WORLD. ✧
-          </span>
 
-          <h1>
-            Welcome to
-            <span className="hero-brand">
-              {" "}FemmeWorld
-            </span>
+          <h1 className="hero-heading">
+            <img
+              src="/femmeworld-logo.png"
+              alt="FemmeWorld"
+              className="hero-logo"
+            />
           </h1>
 
-          <p className="script-text feed-tagline">
+          <p className="feed-tagline">
             Her world. Her voice. Her story.
           </p>
 
@@ -40,9 +37,11 @@ function Home() {
           <Link to="/dashboard" className="hero-scroll">
             Explore the community <span>→</span>
           </Link>
+
         </div>
 
         <div className="hero-visual" aria-hidden="true">
+
           <div className="hero-orbit orbit-one" />
           <div className="hero-orbit orbit-two" />
 
@@ -53,8 +52,8 @@ function Home() {
           <span className="hero-star star-one">✦</span>
           <span className="hero-star star-two">✧</span>
           <span className="hero-star star-three">✦</span>
-        </div>
 
+        </div>
       </header>
 
       {/* =================================
@@ -81,7 +80,7 @@ function Home() {
         <div className="intro-copy">
 
           <span className="editorial-eyebrow">
-          THE FEMMEWORLD EXPERIENCE
+            THE FEMMEWORLD EXPERIENCE
           </span>
 
           <h2 className="editorial-section-title">
@@ -202,6 +201,7 @@ function Home() {
         <div className="home-values-grid">
 
           <article className="home-value">
+
             <span aria-hidden="true">♡</span>
 
             <h3>Find connection.</h3>
@@ -211,9 +211,11 @@ function Home() {
               and conversations that remind you that
               you're not alone.
             </p>
+
           </article>
 
           <article className="home-value">
+
             <span aria-hidden="true">✦</span>
 
             <h3>Use your voice.</h3>
@@ -222,9 +224,11 @@ function Home() {
               Share your experiences, ask questions,
               and express yourself on your own terms.
             </p>
+
           </article>
 
           <article className="home-value">
+
             <span aria-hidden="true">✿</span>
 
             <h3>Grow together.</h3>
@@ -234,6 +238,7 @@ function Home() {
               embracing change, and becoming their
               next version.
             </p>
+
           </article>
 
         </div>
@@ -276,7 +281,10 @@ function Home() {
             Leave feeling a little more connected.
           </p>
 
-          <Link to="/dashboard" className="home-join-button">
+          <Link
+            to="/dashboard"
+            className="home-join-button"
+          >
             Join the conversation →
           </Link>
 
@@ -287,6 +295,10 @@ function Home() {
         </div>
 
       </section>
+
+      {/* =================================
+          FOOTER
+      ================================= */}
 
       <Footer />
 
