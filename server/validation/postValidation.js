@@ -1,4 +1,4 @@
-export function validatePost({ title, body, author_name, is_anonymous, category_id }) {
+export function validatePost({ title, content, author_name, is_anonymous, category_id }) {
   const errors = {};
 
   if (!title || !title.trim()) {
@@ -7,10 +7,10 @@ export function validatePost({ title, body, author_name, is_anonymous, category_
     errors.title = 'Title must be 150 characters or fewer';
   }
 
-  if (!body || !body.trim()) {
-    errors.body = 'Body is required';
-  } else if (body.trim().length < 10) {
-    errors.body = 'Body must be at least 10 characters';
+  if (!content || !content.trim()) {
+    errors.content = 'Content is required';
+  } else if (content.trim().length < 10) {
+    errors.content = 'Content must be at least 10 characters';
   }
 
   if (!is_anonymous && (!author_name || !author_name.trim())) {
