@@ -63,8 +63,11 @@ function ConversationPreview() {
 
   return (
     <section className="home-conversations">
+
       <header className="editorial-section-heading">
-        <span className="editorial-eyebrow">✧ THE CONVERSATIONS ✧</span>
+        <span className="editorial-eyebrow">
+          ✧ THE CONVERSATIONS ✧
+        </span>
 
         <h2 className="editorial-section-title">
           Girl, <span>let's talk.</span>
@@ -83,25 +86,33 @@ function ConversationPreview() {
       ) : error ? (
         <div className="empty-state">
           <p>Conversations are currently unavailable.</p>
-          <Link to="/community">Browse discussions →</Link>
+          <Link to="/community">
+            Browse discussions →
+          </Link>
         </div>
       ) : (
         <div className="editorial-stories">
+
           {featuredCommunities.map((feature) => {
             const post = posts.find(
-              (item) => item.category_name === feature.category,
+              (item) =>
+                item.category_name === feature.category
             );
 
-            const content = post?.content ?? post?.body ?? "";
+            const content =
+              post?.content ?? post?.body ?? "";
 
             const preview =
-              content.length > 140 ? `${content.slice(0, 140)}...` : content;
+              content.length > 140
+                ? `${content.slice(0, 140)}...`
+                : content;
 
             return (
               <article
                 key={feature.category}
                 className={`editorial-story story-${feature.theme}`}
               >
+
                 <div className="editorial-story-photo">
                   <img
                     src={feature.image}
@@ -114,6 +125,7 @@ function ConversationPreview() {
                 </div>
 
                 <div className="editorial-story-content">
+
                   <div className="editorial-story-top">
                     <span>
                       {feature.icon} {feature.category}
@@ -122,7 +134,10 @@ function ConversationPreview() {
                     <span aria-hidden="true">↗</span>
                   </div>
 
-                  <h3>{post?.title || `Explore ${feature.category}`}</h3>
+                  <h3>
+                    {post?.title ||
+                      `Explore ${feature.category}`}
+                  </h3>
 
                   <p className="editorial-excerpt">
                     {post
@@ -145,26 +160,34 @@ function ConversationPreview() {
                       to={
                         post
                           ? `/posts/${post.id}`
-                          : `/categories/${feature.category
-                              .toLowerCase()
-                              .replaceAll(" ", "-")}`
+                          : `/categories/${
+                              feature.category
+                                .toLowerCase()
+                                .replaceAll(" ", "-")
+                            }`
                       }
                     >
                       Join the discussion →
                     </Link>
                   </div>
+
                 </div>
               </article>
             );
           })}
+
         </div>
       )}
 
       <div className="editorial-center">
-        <Link to="/community" className="editorial-outline-button">
+        <Link
+          to="/community"
+          className="editorial-outline-button"
+        >
           Discover more conversations →
         </Link>
       </div>
+
     </section>
   );
 }
