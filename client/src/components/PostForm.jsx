@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 
+const DISPLAY_NAMES = ["Jordan", "Amara"];
+
 const EMPTY = {
   title: "",
   content: "",
-  author_name: "",
+  author_name: DISPLAY_NAMES[0],
   is_anonymous: false,
   category_id: "",
 };
+
 
 function validate(values) {
   const errors = {};
@@ -81,10 +84,12 @@ function PostForm({ initialValues, categories, onSubmit, submitLabel = "Save" })
         is_anonymous: values.is_anonymous,
         category_id: Number(values.category_id),
       });
-    } catch (err) {
-      setErrors({ form: err.message });
-      setSubmitting(false);
-    }
+   } catch (err) {
+  console.error("Submit failed:", err);
+  setErrors({ form: err.message });
+  setSubmitting(false);
+}
+
     // On success the parent navigates away, so no setSubmitting(false) here.
   }
 
@@ -147,21 +152,24 @@ function PostForm({ initialValues, categories, onSubmit, submitLabel = "Save" })
         </label>
       </div>
 
-      {!values.is_anonymous && (
-        <div className="form-field">
-          <label htmlFor="author_name">Display name</label>
-          <input
-            id="author_name"
-            name="author_name"
-            type="text"
-            value={values.author_name}
-            onChange={handleChange}
-            maxLength={100}
-            placeholder="How should we show your name?"
-          />
-          {errors.author_name && <p className="field-error">{errors.author_name}</p>}
-        </div>
-      )}
+{!values.is_anonymous && (
+  <div className="form-field">
+    <label htmlFor="author_name">Posting as</label>
+    <select
+      id="author_name"
+      name="author_name"
+      value={values.author_name}
+      onChange={handleChange}
+    >
+      {DISPLAY_NAMES.map((name) => (
+        <option key={name} value={name}>
+          {name}
+        </option>
+      ))}
+    </select>
+    {errors.author_name && <p className="field-error">{errors.author_name}</p>}
+  </div>
+)}
 
       {errors.form && <p className="form-error">{errors.form}</p>}
 
