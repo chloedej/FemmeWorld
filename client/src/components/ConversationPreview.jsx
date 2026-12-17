@@ -66,7 +66,7 @@ function ConversationPreview() {
 
       <header className="editorial-section-heading">
         <span className="editorial-eyebrow">
-          ✧ 02 — THE CONVERSATIONS ✧
+          ✧ THE CONVERSATIONS ✧
         </span>
 
         <h2 className="editorial-section-title">
